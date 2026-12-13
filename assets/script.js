@@ -3,6 +3,22 @@
 (function () {
   'use strict';
 
+  /* ---------- рядки інтерфейсу ----------
+     Мову беремо з <html lang>, щоб один скрипт обслуговував обидві
+     сторінки й не доводилось тримати дві копії файлу. */
+  var STRINGS = {
+    uk: {
+      required: 'Заповніть, будь ласка, обовʼязкові поля.',
+      sent: 'Дякуємо — ваше повідомлення надіслано (демоформа).'
+    },
+    cs: {
+      required: 'Vyplňte prosím povinná pole.',
+      sent: 'Děkujeme — zpráva byla odeslána (ukázkový formulář).'
+    }
+  };
+
+  var T = STRINGS[(document.documentElement.lang || 'uk').slice(0, 2)] || STRINGS.uk;
+
   /* ---------- мобільне меню ---------- */
   var burger = document.querySelector('.burger');
   var nav = document.getElementById('nav');
@@ -81,13 +97,13 @@
     });
 
     if (bad.length) {
-      note.textContent = 'Заповніть, будь ласка, обовʼязкові поля.';
+      note.textContent = T.required;
       bad[0].focus();
       return;
     }
 
     // Демошаблон: бекенду немає. Направте це на власний endpoint.
-    note.textContent = 'Дякуємо — ваше повідомлення надіслано (демоформа).';
+    note.textContent = T.sent;
     form.reset();
   });
 
