@@ -106,7 +106,7 @@ h2{
   font-size:12.5px; font-weight:700; line-height:1.18; letter-spacing:-0.01em;
 }
 
-.nav{ display:flex; gap:6px; }
+.nav{ display:flex; gap:6px; margin-left:auto; }
 .nav a{
   background:var(--ink); color:#fff;
   font-size:13px; font-weight:700;
@@ -118,11 +118,12 @@ h2{
 .nav a.is-current{ text-decoration:underline; text-underline-offset:3px; }
 
 /* ---------- перемикач мови ----------
-   margin-left:auto зʼїдає вільне місце, тож лого лишається ліворуч,
-   а перемикач із меню стають поруч праворуч. */
+   У розмітці він стоїть перед меню — так зручно на мобільному, де поруч
+   бургер. На десктопі order:3 виносить його праворуч від меню, до самого
+   краю; вільне місце зʼїдає .nav, тож лого лишається ліворуч. */
 .lang{
-  margin-left:auto;
-  margin-right:14px;
+  order:3;
+  margin-left:14px;
   display:flex; align-items:center; gap:10px;
   font-size:12.5px; font-weight:700; letter-spacing:0.02em;
 }
@@ -383,7 +384,9 @@ h2{
 
 @media (max-width:860px){
   .burger{ display:flex; }
-  .lang{ margin-right:12px; }
+  /* меню тут випадайка з position:absolute, тож праву частину
+     тримає сам перемикач */
+  .lang{ order:0; margin-left:auto; margin-right:12px; }
   .nav{
     position:absolute; left:0; right:0; top:var(--header-h);
     background:var(--yellow);
